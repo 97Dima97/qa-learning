@@ -1,0 +1,9 @@
+{
+  "status": "success",
+  "total_users": 3,
+  "users": [
+    {"id": 101, "name": "Анна", "role": "admin", "is_active": true},
+    {"id": 102, "name": "Иван", "role": "tester", "is_active": false},
+    {"id": 103, "name": "Мария", "role": "tester", "is_active": true}
+  ]
+}
