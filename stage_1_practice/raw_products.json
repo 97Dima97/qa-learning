@@ -1,0 +1,10 @@
+{
+    "supplier": "TechOpt",
+    "items": [
+        {"id": 1, "title": "Клавиатура механическая", "price": "4500.50", "in_stock": true},
+        {"id": 2, "title": "Мышь беспроводная", "price": "по запросу", "in_stock": true},
+        {"id": 3, "title": "Монитор 27 дюймов", "price": "28900", "in_stock": false},
+        {"id": 4, "title": "Коврик для мыши", "price": "-350", "in_stock": true},
+        {"id": 5, "title": "Наушники игровые", "price": "7200", "in_stock": true}
+    ]
+}
