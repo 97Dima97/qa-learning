@@ -15,8 +15,9 @@ def test_filter_valid_products_empty_list():
     assert result == []
 
 def test_filter_valid_products_negative_price():
-    empty_data = {"items": [{"id": 4, "title": "Коврик для мыши", "price": "-350", "in_stock": True}]}
-    filter_valid_products
+    invalid_data = {"items": [{"id": 4, "title": "Коврик для мыши", "price": "-350", "in_stock": True}]}
+    result = filter_valid_products(invalid_data)
+    assert result == []
    
 
 
