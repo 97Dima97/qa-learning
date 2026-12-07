@@ -3,20 +3,13 @@ import os
 from dotenv import load_dotenv
 from task_2_api import fetch_user_profile
 
-
-@pytest.fixture
-def valid_token():
-    load_dotenv()
-    return os.getenv("SECRET_KEY")
-
-
 def test_fetch_profile_success(valid_token):
     result = fetch_user_profile(valid_token)
     assert result["status"] == 200
     assert result["access"] == "granted"
 
-
-def test_fetch_profile_invalid_token():
+@pytest.mark.parametrize("bad_login", ["", "admin!", "123", None])
+def test_fetch_profile_invalid_token(bad_login):
     with pytest.raises(PermissionError):
-        fetch_user_profile("wrong_token")
+        fetch_user_profile(bad_login)
 
