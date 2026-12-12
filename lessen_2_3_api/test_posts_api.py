@@ -39,7 +39,7 @@ def test_update_created_post(base_url, created_post_id):
     put_post = base_url + '/posts/1'
     payload = {"title": "фиксутра", "body": "работает", "userId": 1}
     assert isinstance(created_post_id, int)
-    res_put = requests.put(put_post,json=payload,timeout=10)
+    res_put = requests.put(put_post,json=payload,timeout=20)
     assert res_put.status_code == 200
     
 
