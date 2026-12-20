@@ -1,4 +1,3 @@
-from faker import Faker
 from practice_stage_2.exam_todos.models.todo_schema import TodoSchema
 
 def test_get_todo(todos_client):
@@ -7,11 +6,12 @@ def test_get_todo(todos_client):
     data = response.json()
     assert TodoSchema(**data)
 
-def test_create_todo(todos_client):
-    fake = Faker("ru_RU")
+def test_create_todo(todos_client, fake):
     title_text = fake.text()
     payload = {"userId": 1, "title": title_text, "completed": False}
-    response =  todos_client.create_todo(payload)
+    response = todos_client.create_todo(payload)
     assert response.status_code == 201
     data = response.json()
     assert data["title"] == payload["title"]
+
+
